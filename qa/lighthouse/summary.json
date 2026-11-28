@@ -1,0 +1,347 @@
+{
+  "measuredAt": "2026-11-22T02:21:28.922Z",
+  "environment": "Local Vite production preview, Chrome headless, Lighthouse simulated throttling, no analytics configured",
+  "profiles": {
+    "mobile": {
+      "scores": {
+        "performance": 80,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": "0.8 s",
+        "lcp": "2.2 s",
+        "cls": "0",
+        "tbt": "770 ms"
+      },
+      "failures": [
+        {
+          "id": "total-blocking-time",
+          "title": "Total Blocking Time",
+          "score": 0.38
+        },
+        {
+          "id": "max-potential-fid",
+          "title": "Max Potential First Input Delay",
+          "score": 0.22
+        },
+        {
+          "id": "mainthread-work-breakdown",
+          "title": "Minimize main-thread work",
+          "score": 0,
+          "details": [
+            {
+              "group": "other",
+              "groupLabel": "Other",
+              "duration": 808.2439999999964
+            },
+            {
+              "group": "styleLayout",
+              "groupLabel": "Style & Layout",
+              "duration": 717.372
+            },
+            {
+              "group": "scriptEvaluation",
+              "groupLabel": "Script Evaluation",
+              "duration": 480.8280000000007
+            },
+            {
+              "group": "paintCompositeRender",
+              "groupLabel": "Rendering",
+              "duration": 28.68
+            },
+            {
+              "group": "parseHTML",
+              "groupLabel": "Parse HTML & CSS",
+              "duration": 19.343999999999998
+            },
+            {
+              "group": "garbageCollection",
+              "groupLabel": "Garbage Collection",
+              "duration": 9.072000000000001
+            },
+            {
+              "group": "scriptParseCompile",
+              "groupLabel": "Script Parsing & Compilation",
+              "duration": 7.012
+            }
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0,
+          "details": [
+            {
+              "url": "http://127.0.0.1:4174/assets/index-vRdVpDAF.js",
+              "totalBytes": 79002,
+              "wastedBytes": 36554,
+              "wastedPercent": 46.26971238002663
+            }
+          ]
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "details": [
+            {
+              "node": {
+                "type": "node",
+                "lhId": "page-1-IMG",
+                "path": "1,HTML,1,BODY,0,DIV,4,MAIN,1,SECTION,1,DIV,1,DIV,0,IMG",
+                "selector": "section#about > div.story-grid > div.story-image > img",
+                "boundingRect": {
+                  "top": 1702,
+                  "bottom": 2111,
+                  "left": 20,
+                  "right": 392,
+                  "width": 372,
+                  "height": 409
+                },
+                "snippet": "<img sizes=\"(min-width: 1280px) 456px, (min-width: 768px) 40vw, 100vw\" width=\"1024\" height=\"1280\" loading=\"lazy\" decoding=\"async\" alt=\"Side-profile portrait of a curly-haired man in a white shirt wearing black…\" class=\"\" srcset=\"/images/lifestyle-man-640.webp 640w, /images/lifestyle-man-960.webp 960w, …\" src=\"http://127.0.0.1:4174/images/lifestyle-man-960.webp\">",
+                "nodeLabel": "Side-profile portrait of a curly-haired man in a white shirt wearing black AUDI…"
+              },
+              "url": "http://127.0.0.1:4174/images/lifestyle-man-960.webp",
+              "totalBytes": 50080,
+              "wastedBytes": 23897,
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "reason": "This image file is larger than it needs to be (960x1055) for its displayed dimensions (651x814). Use responsive images to reduce the image download size.",
+                    "wastedBytes": 23897
+                  }
+                ]
+              }
+            },
+            {
+              "node": {
+                "type": "node",
+                "lhId": "page-2-IMG",
+                "path": "1,HTML,1,BODY,0,DIV,4,MAIN,1,SECTION,1,DIV,0,DIV,0,IMG",
+                "selector": "section#about > div.story-grid > div.story-image > img",
+                "boundingRect": {
+                  "top": 1269,
+                  "bottom": 1678,
+                  "left": 20,
+                  "right": 392,
+                  "width": 372,
+                  "height": 409
+                },
+                "snippet": "<img sizes=\"(min-width: 1280px) 456px, (min-width: 768px) 40vw, 100vw\" width=\"1024\" height=\"1280\" loading=\"lazy\" decoding=\"async\" alt=\"Editorial portrait of a woman in a black top wearing AUDIX One headphones …\" class=\"\" srcset=\"/images/lifestyle-woman-640.webp 640w, /images/lifestyle-woman-960.webp 96…\" src=\"http://127.0.0.1:4174/images/lifestyle-woman-960.webp\">",
+                "nodeLabel": "Editorial portrait of a woman in a black top wearing AUDIX One headphones again…"
+              },
+              "url": "http://127.0.0.1:4174/images/lifestyle-woman-960.webp",
+              "totalBytes": 36482,
+              "wastedBytes": 17409,
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "reason": "This image file is larger than it needs to be (960x1055) for its displayed dimensions (651x814). Use responsive images to reduce the image download size.",
+                    "wastedBytes": 17409
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "details": [
+            {
+              "type": "list-section",
+              "value": {
+                "type": "network-tree",
+                "chains": {
+                  "5B9117D40F16952F72F84D53C49BE3A0": {
+                    "url": "http://127.0.0.1:4174/",
+                    "navStartToEndTime": 166,
+                    "transferSize": 1022,
+                    "isLongest": true,
+                    "children": {
+                      "28212.4": {
+                        "url": "http://127.0.0.1:4174/assets/index-vRdVpDAF.js",
+                        "navStartToEndTime": 242,
+                        "transferSize": 79363,
+                        "isLongest": true,
+                        "children": {}
+                      },
+                      "28212.7": {
+                        "url": "http://127.0.0.1:4174/assets/index-CUvkuEDa.css",
+                        "navStartToEndTime": 213,
+                        "transferSize": 9128,
+                        "children": {}
+                      }
+                    }
+                  }
+                },
+                "longestChain": {
+                  "duration": 242
+                }
+              }
+            },
+            {
+              "type": "list-section",
+              "title": "Preconnected origins",
+              "description": "[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints help the browser establish a connection earlier in the page load, saving time when the first request for that origin is made. The following are the origins that the page preconnected to.",
+              "value": {
+                "type": "text",
+                "value": "No origins were preconnected"
+              }
+            },
+            {
+              "type": "list-section",
+              "title": "Preconnect candidates",
+              "description": "Add [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints to your most important origins, but try to use no more than 4",
+              "value": {
+                "type": "text",
+                "value": "No additional origins are good candidates for preconnecting"
+              }
+            }
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "details": [
+            {
+              "url": "http://127.0.0.1:4174/assets/index-CUvkuEDa.css",
+              "totalBytes": 9128,
+              "wastedMs": 168
+            }
+          ]
+        }
+      ]
+    },
+    "desktop": {
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": "0.2 s",
+        "lcp": "0.5 s",
+        "cls": "0",
+        "tbt": "50 ms"
+      },
+      "failures": [
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0,
+          "details": [
+            {
+              "node": {
+                "type": "node",
+                "lhId": "1-0-BUTTON",
+                "path": "1,HTML,1,BODY,0,DIV,1,HEADER,0,DIV,2,DIV,1,BUTTON",
+                "selector": "header.site-header > div.nav-inner > div.nav-actions > button.cart-trigger",
+                "boundingRect": {
+                  "top": 36,
+                  "bottom": 80,
+                  "left": 1146,
+                  "right": 1251,
+                  "width": 105,
+                  "height": 44
+                },
+                "snippet": "<button class=\"cart-trigger\" aria-label=\"Bag 0 items. Open shopping bag\" aria-haspopup=\"dialog\">",
+                "nodeLabel": "Bag\n0",
+                "explanation": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            }
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0,
+          "details": [
+            {
+              "url": "http://127.0.0.1:4174/assets/index-vRdVpDAF.js",
+              "totalBytes": 79002,
+              "wastedBytes": 36554,
+              "wastedPercent": 46.26971238002663
+            }
+          ]
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "details": [
+            {
+              "type": "list-section",
+              "value": {
+                "type": "network-tree",
+                "chains": {
+                  "23212C036A1A199ED11CE4F1856DD249": {
+                    "url": "http://127.0.0.1:4174/",
+                    "navStartToEndTime": 107,
+                    "transferSize": 1022,
+                    "isLongest": true,
+                    "children": {
+                      "3332.4": {
+                        "url": "http://127.0.0.1:4174/assets/index-vRdVpDAF.js",
+                        "navStartToEndTime": 153,
+                        "transferSize": 79363,
+                        "isLongest": true,
+                        "children": {}
+                      },
+                      "3332.7": {
+                        "url": "http://127.0.0.1:4174/assets/index-CUvkuEDa.css",
+                        "navStartToEndTime": 129,
+                        "transferSize": 9128,
+                        "children": {}
+                      }
+                    }
+                  }
+                },
+                "longestChain": {
+                  "duration": 153
+                }
+              }
+            },
+            {
+              "type": "list-section",
+              "title": "Preconnected origins",
+              "description": "[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints help the browser establish a connection earlier in the page load, saving time when the first request for that origin is made. The following are the origins that the page preconnected to.",
+              "value": {
+                "type": "text",
+                "value": "No origins were preconnected"
+              }
+            },
+            {
+              "type": "list-section",
+              "title": "Preconnect candidates",
+              "description": "Add [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints to your most important origins, but try to use no more than 4",
+              "value": {
+                "type": "text",
+                "value": "No additional origins are good candidates for preconnecting"
+              }
+            }
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "details": [
+            {
+              "url": "http://127.0.0.1:4174/assets/index-CUvkuEDa.css",
+              "totalBytes": 9128,
+              "wastedMs": 57
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

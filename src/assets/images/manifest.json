@@ -1,0 +1,78 @@
+{
+  "hero-model": {
+    "source": "exec-b4e86e4d-8e2c-4bed-8396-b5462569f144.png",
+    "source_dimensions": [
+      1774,
+      887
+    ],
+    "generated": true
+  },
+  "product-black": {
+    "source": "exec-39c9c463-7951-4522-a488-88e91219d2c8.png",
+    "source_dimensions": [
+      1254,
+      1254
+    ],
+    "generated": true
+  },
+  "product-silver": {
+    "source": "exec-6d3ed909-3784-4745-93c2-268824554df8.png",
+    "source_dimensions": [
+      1254,
+      1254
+    ],
+    "generated": true
+  },
+  "product-cream": {
+    "source": "exec-b9830d70-623d-4ac3-b4fe-e9b21306a14e.png",
+    "source_dimensions": [
+      1254,
+      1254
+    ],
+    "generated": true
+  },
+  "lifestyle-woman": {
+    "source": "lifestyle-woman-source.png",
+    "original_filename": "Neon Ring Headphones Portrait.png",
+    "source_dimensions": [
+      1086,
+      1448
+    ],
+    "generated": false,
+    "provenance": "User-supplied replacement portrait"
+  },
+  "lifestyle-man": {
+    "source": "lifestyle-man-source.png",
+    "original_filename": "Curly-Haired Man with Green-Ring Headphones.png",
+    "source_dimensions": [
+      1086,
+      1448
+    ],
+    "generated": false,
+    "provenance": "User-supplied replacement portrait"
+  },
+  "lifestyle-banner": {
+    "source": "exec-3797e411-30b1-4589-9cce-5d161cb2d720.png",
+    "source_dimensions": [
+      1774,
+      887
+    ],
+    "generated": true
+  },
+  "headphone-detail": {
+    "source": "exec-3a35ac8a-b3f6-4d96-9c63-9412ac882113.png",
+    "source_dimensions": [
+      1254,
+      1254
+    ],
+    "generated": true
+  },
+  "headphone-cta": {
+    "source": "exec-ca72303e-0283-4935-bce2-0211f0042b07.png",
+    "source_dimensions": [
+      1672,
+      941
+    ],
+    "generated": true
+  }
+}
