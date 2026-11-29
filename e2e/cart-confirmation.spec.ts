@@ -12,8 +12,8 @@ test('confirmation shows the selected product and keeps it when shopping continu
   await expect(popup.getByRole('img', { name: 'SONEX One in Silver Gray' })).toHaveAttribute('src', '/images/product-silver-640.webp')
   await expect(popup.getByText('Silver Gray', { exact: true })).toBeVisible()
   await expect(popup.getByRole('button', { name: 'View cart (1)' })).toBeVisible()
-  await expect(popup.getByRole('button', { name: 'Check out' })).toBeDisabled()
-  await expect(popup.getByText('Portfolio demo · Checkout is not connected.')).toBeVisible()
+  await expect(popup.getByRole('button', { name: 'Check out' })).toBeEnabled()
+  await expect(popup.getByText('Portfolio demo · Try checkout. No real charges.')).toBeVisible()
   await expect(page.getByRole('dialog', { name: /Your bag/ })).not.toBeVisible()
   await page.screenshot({ path: 'qa/screenshots/cart-confirmation-desktop.png' })
 

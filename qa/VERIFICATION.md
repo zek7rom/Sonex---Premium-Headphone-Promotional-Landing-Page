@@ -1,6 +1,18 @@
-# AUDIX verification
+# SONEX verification
 
-Completed **November 21, 2026 (America/New_York)** against the local production build.
+## Demo account and checkout update — November 29, 2026
+
+Verified the local production build with TypeScript and Vite, **21 component tests across 5 files**, and **45 Playwright tests in installed Chrome**. All passed. The browser suite used port 4180 because the SaaS preview was already running on 4173; its server was left untouched. ESLint, dependency audit, and Lighthouse were not rerun for this update; the measurements below are the original baseline.
+
+New coverage includes fictional sign-up acknowledgement and password-confirmation validation, sign-in persistence, password recovery/reset, checkout intent across sign-in, express-shipping totals, required order acknowledgement, success/decline/cancellation, duplicate-submit prevention, cancelling in-flight simulation on close, account-specific order history, corrupted stored records, and scoped demo-data reset.
+
+Checkout layout and focus restoration passed at 320, 390, 768, and 1440px. Mobile account keyboard containment and Escape restoration passed. Existing page layout checks passed at all nine sizes from 320 to 1920px, alongside cart, gallery, navigation animation, sticky-header, FAQ, newsletter, and image-fallback regressions.
+
+Visually inspected the final desktop checkout, account, mobile sign-in, and mobile checkout screenshots. New images are saved in the Git-ignored `qa/screenshots/` folder: `demo-checkout-desktop.png`, `demo-checkout-mobile.png`, `demo-signin-mobile.png`, `demo-account-desktop.png`, and `demo-order-confirmation.png`.
+
+## Original baseline — November 21, 2026
+
+Completed **November 21, 2026 (America/New_York)** against the then-current local production build.
 
 ## Checks actually run
 
@@ -70,4 +82,4 @@ Screenshots are saved locally in `qa/screenshots/` (Git-ignored). Useful preview
 
 All nine mandatory named images are provided as locally served, generated WebP assets, with responsive companions. No mandatory image files are missing. The product gallery has a full view and two honest detail crops; a separate side-profile product photograph is unavailable.
 
-Checkout, real subscriptions, accounts, contact delivery, social accounts, and a real returns service are not connected. Specifications, price, reviews, and policies are fictional and identified as demonstration content. The completed app is local; it has not been externally published.
+Demo checkout and fictional accounts run entirely in the browser. Real payments, authentication, contact delivery, social accounts, and a real returns service are not connected. Specifications, price, reviews, and policies are fictional and identified as demonstration content. The completed app is local; it has not been externally published.

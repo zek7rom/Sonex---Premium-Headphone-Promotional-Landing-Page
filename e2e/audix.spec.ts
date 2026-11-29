@@ -98,7 +98,7 @@ test('normal-motion entrances and product interactions finish without errors', a
   const page = await context.newPage()
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
-  await page.goto('http://127.0.0.1:4173/')
+  await page.goto(test.info().project.use.baseURL! + '/')
   await expect(page.locator('.hero-copy')).toHaveCSS('opacity', '1')
   await page.screenshot({ path: 'qa/screenshots/audix-desktop-hero.png' })
   await page.getByRole('link', { name: 'Explore Features' }).click()

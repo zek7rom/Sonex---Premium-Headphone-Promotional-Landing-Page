@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { MotionConfig, LazyMotion, domAnimation } from 'motion/react'
 import { CartProvider } from '../context/CartContext'
+import { DemoProvider } from '../context/DemoContext'
 import { ProductShowcaseSection } from '../components/sections/ProductShowcaseSection'
 import { NewsletterSection } from '../components/sections/NewsletterSection'
 import { Accordion } from '../components/ui/Accordion'
@@ -32,7 +33,7 @@ describe('product and page interactions', () => {
   })
   it('opens and closes mobile navigation with functional links', async () => {
     const user = userEvent.setup()
-    render(<CartProvider><Header /><section id="features"><h2>Features destination</h2></section></CartProvider>)
+    render(<CartProvider><DemoProvider><Header /><section id="features"><h2>Features destination</h2></section></DemoProvider></CartProvider>)
     const trigger = screen.getByRole('button', { name: 'Open navigation' })
     await user.click(trigger)
     expect(trigger).toHaveAttribute('aria-expanded', 'true')

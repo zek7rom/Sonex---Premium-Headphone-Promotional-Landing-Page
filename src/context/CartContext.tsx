@@ -34,6 +34,7 @@ type CartState = {
   addItem: (id: VariantId) => void
   setQuantity: (id: VariantId, quantity: number) => void
   removeItem: (id: VariantId) => void
+  clearCart: () => void
 }
 const CartContext = createContext<CartState | null>(null)
 
@@ -58,6 +59,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [items, total])
   const closeCart = useCallback(() => setOpen(false), [])
   const closeConfirmation = useCallback(() => setAddedVariantId(null), [])
+  const clearCart = () => {
+    setItems([]); setAddedVariantId(null); setOpen(false)
+    setAnnouncement('Your bag is now empty.')
+  }
 
   const addItem = (id: VariantId) => {
     const current = items.find(i => i.variantId === id)
@@ -100,7 +105,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   return (
     <CartContext.Provider value={{
       items, count, total, isOpen, addedVariantId, announcement,
-      openCart, closeCart, closeConfirmation, addItem, setQuantity, removeItem,
+      openCart, closeCart, closeConfirmation, addItem, setQuantity, removeItem, clearCart,
     }}>
       {children}
     </CartContext.Provider>

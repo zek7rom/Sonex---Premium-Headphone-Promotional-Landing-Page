@@ -5,7 +5,7 @@ import { findVariant, money, PRICE } from '../../data/product'
 import { Button, ButtonLink } from './Button'
 import { Modal } from './Modal'
 import { AssetImage } from './AssetImage'
-export default function CartDrawer() {
+export default function CartDrawer({ onCheckout }: { onCheckout: () => void }) {
   const { items, count, total, isOpen, closeCart, setQuantity, removeItem } = useCart()
   const reduced = useReducedMotion()
   return <Modal id="cart-dialog" open={isOpen} onClose={closeCart} labelId="cart-title" className="cart-dialog">
@@ -19,7 +19,7 @@ export default function CartDrawer() {
             <div className="quantity-control"><button className="icon-button" aria-label={'Decrease ' + variant.name + ' quantity'} onClick={() => setQuantity(item.variantId, item.quantity - 1)}><Minus size={16} /></button><output aria-label={variant.name + ' quantity'}>{item.quantity}</output><button className="icon-button" disabled={item.quantity >= 99} aria-label={'Increase ' + variant.name + ' quantity'} onClick={() => setQuantity(item.variantId, item.quantity + 1)}><Plus size={16} /></button></div>
           </div><button className="icon-button remove-button" aria-label={'Remove ' + variant.name + ' from bag'} onClick={() => removeItem(item.variantId)}><Trash2 size={18} /></button>
         </article> })}</div>
-        <div className="cart-summary"><div><span>Subtotal</span><strong aria-live="polite">{money(total)}</strong></div><p>No charges will be made. This is a demonstration bag.</p><div className="checkout-notice"><LockKeyhole size={18} aria-hidden="true" /><p>Checkout is unavailable in this portfolio demonstration. No payment or order will be processed.</p></div><Button variant="outline" className="w-full" onClick={closeCart}>Continue exploring</Button></div>
+        <div className="cart-summary"><div><span>Subtotal</span><strong aria-live="polite">{money(total)}</strong></div><p>Complimentary standard shipping. Express available at checkout.</p><div className="checkout-notice"><LockKeyhole size={18} aria-hidden="true" /><p>Try the complete demo checkout with a fictional account and sample payment. No real charges or deliveries.</p></div><Button className="w-full" onClick={onCheckout}>Check out</Button><Button variant="outline" className="w-full cart-continue" onClick={closeCart}>Continue shopping</Button></div>
       </> : <div className="empty-cart"><ShoppingBag size={46} strokeWidth={1} aria-hidden="true" /><h3>Good sound awaits.</h3><p>Your bag is empty. Find your finish and make it yours.</p><ButtonLink href="#product" onClick={closeCart}>Explore SONEX One</ButtonLink></div>}
     </m.div>
   </Modal>

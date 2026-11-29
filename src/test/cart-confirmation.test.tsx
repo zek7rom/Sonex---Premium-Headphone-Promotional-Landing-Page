@@ -12,7 +12,7 @@ function Harness() {
     <button onClick={() => cart.addItem('silver')}>Add silver</button>
     <output data-testid="cart-count">{cart.count}</output>
     <output data-testid="cart-open">{String(cart.isOpen)}</output>
-    <CartConfirmation />
+    <CartConfirmation onCheckout={() => cart.closeConfirmation()} />
   </>
 }
 
@@ -25,8 +25,8 @@ describe('added-to-cart confirmation', () => {
     expect(screen.getByRole('img', { name: 'SONEX One in Soft Cream' })).toHaveAttribute('src', '/images/product-cream-640.webp')
     expect(screen.getByText('Soft Cream')).toBeInTheDocument()
     expect(screen.getByTestId('cart-open')).toHaveTextContent('false')
-    expect(screen.getByRole('button', { name: 'Check out' })).toBeDisabled()
-    expect(screen.getByText('Portfolio demo · Checkout is not connected.')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Check out' })).toBeEnabled()
+    expect(screen.getByText('Portfolio demo · Try checkout. No real charges.')).toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Continue shopping' }))
     expect(screen.queryByRole('dialog', { name: 'Added to your cart' })).not.toBeInTheDocument()

@@ -5,7 +5,7 @@ import { AssetImage } from './AssetImage'
 import { Button } from './Button'
 import { Modal } from './Modal'
 
-export function CartConfirmation() {
+export function CartConfirmation({ onCheckout }: { onCheckout: () => void }) {
   const { addedVariantId, count, total, closeConfirmation, openCart } = useCart()
   const variant = addedVariantId ? findVariant(addedVariantId) : null
 
@@ -58,7 +58,7 @@ export function CartConfirmation() {
           <Button
             variant="outline"
             className="w-full confirmation-checkout"
-            disabled
+            onClick={onCheckout}
             aria-describedby="confirmation-checkout-note"
           >
             <LockKeyhole size={16} aria-hidden="true" />Check out
@@ -66,7 +66,7 @@ export function CartConfirmation() {
           <button className="confirmation-continue" onClick={closeConfirmation}>Continue shopping</button>
         </div>
         <p id="confirmation-checkout-note" className="confirmation-note">
-          Portfolio demo · Checkout is not connected.
+          Portfolio demo · Try checkout. No real charges.
         </p>
       </div>
     </Modal>

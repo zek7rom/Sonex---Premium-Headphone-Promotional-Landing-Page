@@ -28,6 +28,8 @@ The production website is emitted to `dist/`. No server or API keys are needed.
 - All main sections, in order: hero, brand story, six features, interactive product, lifestyle, specifications, sample reviews, and final purchase CTA; followed by newsletter, FAQ, and footer.
 - Three finishes with matching generated photography, native keyboard-accessible radio controls, and an animated product gallery.
 - A persistent, variant-aware cart with quantities, removal, totals, an empty state, screen-reader announcements, and a modal drawer.
+- Simulated sign-in, sign-up, password recovery/reset, persistent fictional sessions, and an account view with demo order history and a scoped demo-data reset.
+- Two-step checkout with sample delivery details, standard/express shipping, illustrative totals, success/decline/cancellation scenarios, and a fictional receipt. No payment provider is connected.
 - Native modal semantics and inert backgrounds, explicit Tab/Shift+Tab containment, Escape handling, scroll locking, and focus restoration.
 - Two-stage navigation matching the portfolio: the rounded hero bar scrolls away, then a full-width fixed bar fades in over 240 ms while sliding down over 550 ms. Scrolling back restores the original bar; inactive navigation is inert and hidden from assistive technology.
 - Navigation clicks match the portfolio: a distance-based 500-1000 ms cubic ease-in-out animation, accurate header clearance, updated fragment URLs, and immediate interruption when the visitor scrolls or interacts. Explicit navigation stays animated even when native smooth scrolling is disabled.
@@ -43,7 +45,7 @@ src/
   components/layout/    header, mobile menu, footer
   components/sections/  independently maintained landing-page sections
   components/ui/        gallery, controls, cart, dialogs, images, accordion
-  context/              cart state and persistence
+  context/              cart, fictional account, and demo order state
   data/                 variants, features, reviews, FAQ, navigation
   hooks/                product visibility analytics
   lib/                  consent-aware analytics and defensive storage
@@ -85,9 +87,19 @@ There are no missing mandatory image files or placeholder product photos. Separa
 
 `CartContext` stores only variant IDs and quantities under `audix-cart-v1` in localStorage. Matching variants merge, different finishes remain separate, and quantities are capped at 99 per color. Corrupt data, invalid variants, and unavailable browser storage are handled safely.
 
-Adding a product opens an SONEX-styled confirmation popup showing the selected finish, price, item count, and cart subtotal. View cart opens the existing bag drawer; Continue shopping, Escape, the close control, and clicking outside dismiss the popup without removing the item. The popup is keyboard accessible and fits mobile screens. Checkout is visibly disabled in this portfolio demo.
+Adding a product opens an SONEX-styled confirmation popup showing the selected finish, price, item count, and cart subtotal. View cart opens the bag drawer; Continue shopping, Escape, the close control, and clicking outside dismiss the popup without removing the item. Both the popup and bag provide a working **Check out** button.
 
-The bag works entirely in your browser. Checkout is explicitly unavailable; no payment completion, order confirmation, or fake checkout is implemented. The final Shop Now button focuses purchase controls when the bag is empty and opens the existing bag when items are present.
+The final Shop Now button focuses purchase controls when the bag is empty and opens the existing bag when items are present.
+
+## Simulated account and checkout
+
+The header account icon is available on desktop and mobile. Choose one of three supplied fictional identities (`alex@example.com`, `jordan@example.com`, or `sam@example.com`) to sign in or create a demo account. The password is a fixed, read-only sample and is never persisted. Sign-up checks the demonstration acknowledgement and supports a mismatched-password validation example. Password recovery/reset previews never send email or change credentials.
+
+Checkout requires a fictional session and preserves the bag while signing in, signing up, or trying recovery. The delivery screen shows a sample address and offers free standard shipping or $15 express shipping. Review shows each selected finish and quantity, shipping, $0 illustrative tax, and the illustrative order total. The card is a fixed illustration; there are no editable payment or personal-address fields.
+
+Choose **Successful payment**, **Declined payment**, or **Cancelled checkout** to exercise the flow. Acknowledging the simulated order is required before submission. Success creates one local demo order and clears the bag; declines and cancellations leave it intact. Closing the dialog during processing cancels the pending simulation. The receipt states that the actual amount charged is **$0.00**.
+
+`DemoContext` persists only a whitelisted fictional session email (`sonex-demo-session-v1`) and up to 50 validated demo orders (`sonex-demo-orders-v1`) in localStorage. Invalid JSON, unknown identities/variants, invalid quantities/dates, and inconsistent order totals are ignored. The account view filters orders to the selected fictional identity; this is a UI simulation, not an authentication/security boundary. Sign out preserves orders. **Reset demo data** clears all demo sessions, orders, and the bag after an inline confirmation; unrelated storage and analytics preferences remain intact. Storage failures are tolerated, but persistence then lasts only for the current page session.
 
 ## Optional Google Analytics 4
 
@@ -101,7 +113,7 @@ Restart development or rebuild after changing Vite environment variables. This I
 
 No Google script loads without both a valid measurement ID and explicit acceptance of optional analytics. Refusal works without loading Google; preferences persist locally and can be changed in the footer. Withdrawal updates Google consent to denied and blocks subsequent application events. Advertising consent remains denied.
 
-Events: `view_item`, `select_item`, `add_to_cart`, `remove_from_cart`, `view_cart`, and validated `newsletter_submit`. Events carry `demo_mode: true`; newsletter events additionally use `submission_type: validated_demo` and `subscription_confirmed: false`. Email addresses are never included. `begin_checkout` is not emitted because no checkout begins. Events before consent are not replayed.
+Events: `view_item`, `select_item`, `add_to_cart`, `remove_from_cart`, `view_cart`, validated `newsletter_submit`, `demo_login_completed`, `demo_signup_completed`, `demo_checkout_started`, `demo_checkout_completed`, `demo_checkout_failed`, and `demo_checkout_cancelled`. Events carry `demo_mode: true`; newsletter events additionally use `submission_type: validated_demo` and `subscription_confirmed: false`. Email addresses, passwords, sample addresses, and payment details are never included. Demo completion does not emit a real `purchase` event. Events before consent are not replayed.
 
 Implementation reference: [Google consent mode documentation](https://developers.google.com/tag-platform/security/guides/consent).
 
@@ -115,6 +127,8 @@ npm run qa:lighthouse
 
 Browser tests use installed Google Chrome through Playwright's `chrome` channel. Install Chrome, or adapt the channel in `playwright.config.ts` to your installed browser. No browser download is needed on the development machine used here.
 
+If another project already uses the default preview port, set `PLAYWRIGHT_PORT` to an unused port before running the browser suite. Verification for the demo-commerce update used port 4180 so the SaaS project's preview could keep running.
+
 The browser suite exercises 320, 375, 390, 430, 768, 1024, 1280, 1440, and 1920px, checks overflow and images, and covers color selection, cart totals, persistence, modal keyboard containment, Escape, focus restoration, mobile links, FAQ, newsletter validation, reduced motion, and image fallbacks. Full-page screenshots are written to `qa/screenshots/` and are excluded from Git.
 
 Read **`qa/VERIFICATION.md`** for final measured results. Lighthouse reports are saved to `qa/lighthouse/`, including raw JSON and standalone HTML reports. Measurements are local production-preview lab results, not claims about a deployed service or real-user performance.
@@ -125,7 +139,7 @@ The Lighthouse script defaults to Chrome's standard Windows installation path. S
 
 SONEX, the SONEX One design, all product specifications (including battery life and ANC), the $249 concept price, testimonials, and return-policy language are fictional portfolio content. Sample reviews are explicitly identified and never marked verified.
 
-The newsletter validates locally; it neither stores nor transmits an email and never claims a real subscription. Account, contact, privacy, and social controls open clearly labeled informational dialogs rather than broken destinations or invented accounts. No real commerce, authentication, email provider, shipping policy, or return service is connected.
+The newsletter validates locally; it neither stores nor transmits an email and never claims a real subscription. Account and checkout flows are clearly labeled simulations using supplied fictional details. Contact, privacy, and social controls open informational dialogs. No real commerce, authentication, email provider, shipping policy, or return service is connected.
 
 ## Deploy
 
